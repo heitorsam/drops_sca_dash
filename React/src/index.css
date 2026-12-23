@@ -1,0 +1,671 @@
+/* ── Skote-identical variables ── */
+:root {
+  --sz-primary:      #556ee6;
+  --sz-sidebar-w:    250px;
+  --sz-topbar-h:     70px;
+  --sz-sidebar-bg:   #ffffff;
+  --sz-sidebar-text: #545a6d;
+  --sz-body-bg:      #f8f8fb;
+  --sz-card-bg:      #ffffff;
+  --sz-border:       #e9e9ef;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  overflow-x: hidden;
+}
+body {
+  background-color: var(--sz-body-bg);
+  color: #495057;
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  margin: 0;
+}
+
+/* ── Sidebar ── */
+.sz-sidebar {
+  width: var(--sz-sidebar-w);
+  min-height: 100vh;
+  background: var(--sz-sidebar-bg);
+  border-right: 1px solid var(--sz-border);
+  box-shadow: 0 0.75rem 1.5rem rgba(18,38,63,.03);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 1040;
+  transition: width .2s ease;
+  overflow: hidden;
+}
+.sz-sidebar.collapsed { width: 70px; }
+
+.sz-logo-box {
+  height: var(--sz-topbar-h);
+  display: flex;
+  align-items: center;
+  padding: 0 14px 0 20px;
+  border-bottom: 1px solid var(--sz-border);
+  flex-shrink: 0;
+  gap: 8px;
+}
+.sz-logo-icon {
+  width: 34px; height: 34px;
+  background: var(--sz-primary);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  color: white; font-weight: 800; font-size: 14px;
+}
+.sz-logo-text {
+  font-size: 17px; font-weight: 700;
+  color: var(--sz-primary);
+  letter-spacing: -.3px;
+  white-space: nowrap;
+  margin-top: -3px;
+}
+
+.sz-nav { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 12px 0; }
+.sz-nav::-webkit-scrollbar { width: 3px; }
+.sz-nav::-webkit-scrollbar-thumb { background: var(--sz-border); border-radius: 3px; }
+
+.sz-nav-section {
+  font-size: 10.5px; font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase;
+  color: #b0b0b8; padding: 14px 20px 6px;
+  white-space: nowrap; overflow: hidden;
+}
+
+.sz-nav-link {
+  display: flex; align-items: center; gap: 11px;
+  padding: 9px 18px; margin: 1px 10px;
+  border-radius: 6px;
+  color: var(--sz-sidebar-text);
+  text-decoration: none;
+  font-size: 13.5px; font-weight: 500;
+  transition: all .15s;
+  white-space: nowrap;
+}
+.sz-nav-link:hover { color: var(--sz-primary); background: rgba(85,110,230,.08); }
+.sz-nav-link.active { color: var(--sz-primary); background: rgba(85,110,230,.12); font-weight: 600; }
+.sz-nav-icon { flex-shrink: 0; opacity: .7; font-size: 16px; line-height: 1; }
+.sz-nav-link.active .sz-nav-icon,
+.sz-nav-link:hover  .sz-nav-icon { opacity: 1; }
+
+/* ── Main wrapper ── */
+.sz-main-wrap {
+  margin-left: var(--sz-sidebar-w);
+  flex: 1; display: flex; flex-direction: column; min-height: 100vh;
+  min-width: 0;
+  transition: margin-left .2s ease;
+}
+.sz-main-wrap.collapsed { margin-left: 70px; }
+
+/* ── Topbar ── */
+.sz-topbar {
+  height: var(--sz-topbar-h);
+  background: #ffffff;
+  border-bottom: 1px solid var(--sz-border);
+  box-shadow: 0 2px 4px rgba(0,0,0,.04);
+  display: flex; align-items: center;
+  padding: 0 24px; gap: 12px;
+  position: sticky; top: 0; z-index: 1030; flex-shrink: 0;
+  transition: transform .25s ease;
+}
+.sz-topbar-hidden { transform: translateY(-100%); }
+.sz-topbar-toggle {
+  background: none; border: none; color: #6c757d;
+  cursor: pointer; padding: 7px 9px; border-radius: 6px; line-height: 1;
+}
+.sz-topbar-toggle:hover { background: #f8f8fb; color: #343a40; }
+.sz-topbar-right { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+
+.sz-avatar {
+  width: 36px; height: 36px;
+  background: var(--sz-primary); color: white;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 13px; flex-shrink: 0;
+}
+
+.sz-user-name { font-size: 14px; font-weight: 600; color: #343a40; line-height: 1.2; }
+.sz-user-role { font-size: 11px; color: #74788d; }
+
+/* ── Content ── */
+.sz-content { flex: 1; padding: 24px; min-width: 0; }
+
+/* ── Footer ── */
+.sz-footer {
+  height: 60px; background: #f2f2f5;
+  border-top: 1px solid var(--sz-border);
+  display: flex; align-items: center; padding: 0 24px;
+  font-size: 13px; color: #74788d; flex-shrink: 0;
+  justify-content: space-between;
+}
+
+/* ── Page header ── */
+.sz-page-header { margin-bottom: 24px; }
+.sz-page-title { font-size: 18px; font-weight: 600; color: #343a40; margin: 0 0 4px; }
+.sz-breadcrumb-item { font-size: 12px; color: #74788d; }
+
+/* ── Cards ── */
+.card {
+  border: 1px solid var(--sz-border) !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,.04);
+  border-radius: 8px;
+  min-width: 0;
+}
+.card-body { min-width: 0; }
+
+/* ── Tables ── */
+.table th {
+  font-size: 11.5px; text-transform: uppercase;
+  letter-spacing: .05em; color: #74788d; font-weight: 600;
+}
+.table td { font-size: 13.5px; vertical-align: middle; }
+
+/* ── Mini stat cards (padrão Skote) ── */
+.mini-stats-wid .card-body { padding: .5rem .6rem; }
+.stat-card-bg-icon {
+  position: absolute; top: .45rem; right: .5rem;
+  font-size: 22px; line-height: 1; opacity: .4;
+}
+.avatar-sm { height: 3rem !important; width: 3rem !important; flex-shrink: 0; }
+.avatar-xs { height: 1.5rem !important; width: 1.5rem !important; flex-shrink: 0; }
+.avatar-title {
+  align-items: center; display: flex; justify-content: center;
+  height: 100%; width: 100%; color: #fff; font-weight: 500; overflow: hidden;
+}
+.font-size-24 { font-size: 24px !important; }
+.font-size-16 { font-size: 16px !important; }
+.font-size-13 { font-size: 13px !important; }
+.min-w-0 { min-width: 0; }
+.stat-card-title {
+  font-size: 11px; font-weight: 500; line-height: 1.25;
+  word-break: keep-all; overflow-wrap: normal; word-wrap: normal;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.stat-card-value { font-size: 17px; font-weight: 600; }
+
+/* ── Painel de indicador (padrão claro Skote: card + avatar-title soft) ── */
+.indicador-panel-header {
+  background: #fff; border: 1px solid var(--sz-border); border-radius: .25rem;
+  padding: .55rem .85rem; display: flex; align-items: center; gap: 12px;
+}
+.indicador-panel-header .avatar-sm { height: 2.25rem !important; width: 2.25rem !important; }
+.indicador-panel-title { font-weight: 700; font-size: 13.5px; color: #343a40; letter-spacing: .02em; }
+.indicador-panel-subtitle { font-size: 11px; color: #74788d; }
+
+/* ── Grid de recursos (ocupação): 2 por linha no mobile, ~10 em telas largas ── */
+.recursos-grid {
+  display: grid;
+  gap: .5rem;
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (min-width: 768px) {
+  .recursos-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+}
+
+/* ── Grid de cards (7 colunas): 2 no mobile, 4 no tablet, 7 em telas largas ── */
+.cards-grid-7 {
+  display: grid;
+  gap: .5rem;
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (min-width: 768px) {
+  .cards-grid-7 { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 1200px) {
+  .cards-grid-7 { grid-template-columns: repeat(7, 1fr); }
+}
+
+/* ── Consultas: página mais compacta ── */
+.consultas-page { font-size: 13px; }
+.consultas-page .card-title { font-size: 12.5px; text-transform: uppercase; letter-spacing: .03em; color: #74788d; }
+.consultas-page .form-label { font-size: 12px !important; margin-bottom: .25rem; }
+.consultas-page .card-body { padding: .75rem .9rem; }
+
+/* ── Filtros: cada campo assume col-md-3 ou col-md-6 conforme o texto ── */
+.consultas-page .form-label,
+.financeiro-page .form-label {
+  white-space: nowrap;
+}
+
+.data-table-sm { font-size: 9px; }
+.data-table-sm th, .data-table-sm td { padding: .5rem .6rem; }
+
+/* ── Tabelas de relatório: cabeçalho fixo ao rolar ──
+   .table-responsive define overflow-x:auto; pela spec de CSS, isso força o overflow-y
+   (que ficaria "visible") a virar "auto" também, tornando a própria div — e não a
+   página — o contêiner de scroll do sticky. Como a altura dela cresce junto com o
+   conteúdo, ela nunca rola sozinha e o cabeçalho sticky fica "travado" sem acompanhar
+   nada. Solução: dar altura máxima e rolagem vertical própria ao container. */
+.table-responsive {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+/* position:sticky também não funciona em <th> com border-collapse:collapse (padrão do reboot do Bootstrap) */
+.table-responsive table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.table-responsive thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: #f8f9fa;
+  box-shadow: inset 0 -1px 0 var(--sz-border);
+}
+
+/* ── Fluxo de Caixa: linhas consolidadas x detalhe por fornecedor/nota ── */
+.fluxo-caixa-group-row { cursor: pointer; --bs-table-bg: #f8f8fa; font-weight: 400; }
+.fluxo-caixa-group-row:hover { --bs-table-bg: #f2f2f4; }
+.fluxo-caixa-toggle-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px;
+  color: var(--sz-primary); font-size: 14px;
+}
+.fluxo-caixa-detail-row { --bs-table-bg: #ffffff; font-weight: 400; }
+.fluxo-caixa-total-row { --bs-table-bg: #eef0f5; font-weight: 700; border-top: 2px solid var(--sz-border); }
+.fluxo-caixa-detail-row td { padding-left: 1.5rem; }
+/* Mesma fonte/espaçamento da tabela do portal Oncoclin, só na tela de Fluxo de Caixa */
+.fluxo-caixa-tabela .data-table-sm th, .fluxo-caixa-tabela .data-table-sm td { padding: .38rem .6rem; font-size: 11px; }
+.fluxo-caixa-sort-th { cursor: pointer; user-select: none; white-space: nowrap; }
+.fluxo-caixa-sort-th:hover { background-color: #eceef2; }
+
+.car-group-header-row td { --bs-table-bg: #eef0f5; font-weight: 700; color: var(--sz-primary); }
+.car-group-total-row { --bs-table-bg: #f8f8fa; font-weight: 600; border-top: 1px solid var(--sz-border); }
+.car-grand-total-row { --bs-table-bg: #eef0f5; font-weight: 700; border-top: 2px solid var(--sz-border); }
+
+/* ── Bootstrap primary override ── */
+.btn-primary { background-color: var(--sz-primary) !important; border-color: var(--sz-primary) !important; }
+.btn-primary:hover { background-color: #4b63d6 !important; border-color: #4b63d6 !important; }
+.btn-outline-primary { color: var(--sz-primary) !important; border-color: var(--sz-primary) !important; }
+.btn-outline-primary:hover { background-color: var(--sz-primary) !important; color: #fff !important; }
+.text-primary { color: var(--sz-primary) !important; }
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--sz-primary) !important;
+  box-shadow: 0 0 0 .2rem rgba(85,110,230,.2) !important;
+}
+
+.nav-pills .nav-link.active, .nav-pills .show>.nav-link {
+  background-color: var(--sz-primary);
+}
+
+/* ── Meta SUS: tabela pivotada (Dashboard) ── */
+.meta-sus-pivot-scroll {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  max-height: calc(100vh - 320px);
+  min-height: 220px;
+  overflow: auto;
+  border: 1px solid var(--sz-border);
+  border-radius: 6px;
+}
+.meta-sus-pivot {
+  font-size: 12px;
+}
+.meta-sus-pivot th, .meta-sus-pivot td {
+  padding: .35rem .55rem;
+}
+
+.meta-sus-pivot .msu-col-1, .meta-sus-pivot .msu-col-2, .meta-sus-pivot .msu-col-3 {
+  position: sticky;
+  background-color: var(--sz-card-bg);
+  z-index: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.meta-sus-pivot .msu-col-1 { left: 0;   width: 100px; min-width: 100px; }
+.meta-sus-pivot .msu-col-2 { left: 100px; width: 80px;  min-width: 80px; }
+.meta-sus-pivot .msu-col-3 { left: 180px; width: 200px; min-width: 200px; }
+
+.meta-sus-pivot tr.table-light .msu-col-1,
+.meta-sus-pivot tfoot .msu-col-1 { background-color: #f8f9fa; }
+
+.meta-sus-pivot .msu-sticky-head {
+  position: sticky;
+  z-index: 3;
+  background-color: #f8f9fa;
+}
+.meta-sus-pivot .msu-thead-row1 { top: 0; }
+.meta-sus-pivot .msu-thead-row1:not(.msu-corner) { height: 30px; }
+.meta-sus-pivot .msu-thead-row2 { top: 30px; height: 28px; }
+.meta-sus-pivot .msu-corner { z-index: 4; }
+
+/* ── Impressão: isola só a área com id #meta-sus-dashboard-print ──
+   (mesmo truque genérico: esconde tudo, exceto a área alvo e seus filhos) */
+@page {
+  size: landscape;
+}
+
+@media print {
+  body * { visibility: hidden; }
+
+  #meta-sus-dashboard-print,
+  #meta-sus-dashboard-print * { visibility: visible; }
+
+  #meta-sus-dashboard-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  /* A tabela pivotada tem sua própria versão paginada pra impressão
+     (ver .meta-sus-pivot-print-page em MetaSusTabela.jsx), dividida em
+     blocos de meses com quebra de página — por isso a versão de tela
+     (.meta-sus-pivot-scroll) fica oculta via d-print-none e não precisa
+     de overflow/scroll aqui. As colunas continuam usando position:sticky
+     nas classes msu-col-*, mas sem um container com scroll (impressão
+     não tem), isso já degrada pra posição normal sem efeito colateral. */
+
+  /* Layout fixo pra impressão: as classes responsivas do Bootstrap
+     (col-md-3/col-lg-2) reagem de forma inconsistente à largura de
+     página impressa entre navegadores, então força-se aqui do jeito
+     pretendido: velocímetros empilhados numa coluna estreita à
+     esquerda, gráfico ocupando o restante à direita. */
+  #meta-sus-dashboard-print .row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+  }
+  #meta-sus-dashboard-print .row > div:first-child {
+    flex: 0 0 220px !important;
+    max-width: 220px !important;
+    width: 220px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  #meta-sus-dashboard-print .row > div:last-child {
+    flex: 1 1 auto !important;
+    max-width: none !important;
+    width: auto !important;
+  }
+}
+
+/* ── Painel Solicitação: página standalone (sem AppLayout), linha urgente
+   e modo tela cheia (TV) ── */
+.painel-solicitacao-page {
+  padding: 24px;
+  min-height: 100vh;
+  background: var(--sz-body-bg, #f5f6f8);
+}
+
+.painel-solicitacao-urgente { --bs-table-bg: #fdecea; }
+.painel-solicitacao-checado { --bs-table-bg: #e6f4ea; }
+
+.painel-solicitacao-check-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid #ced4da;
+  background: #fff;
+  color: #adb5bd;
+  font-size: 16px;
+  line-height: 1;
+  transition: all .15s ease-in-out;
+}
+.painel-solicitacao-check-btn:hover {
+  border-color: #adb5bd;
+  color: #6c757d;
+}
+.painel-solicitacao-check-btn.checado {
+  border-color: #2ecc71;
+  background: #2ecc71;
+  color: #fff;
+}
+.painel-solicitacao-check-btn.checado:hover {
+  border-color: #29b765;
+  background: #29b765;
+}
+
+.painel-solicitacao-quadro:fullscreen {
+  background: var(--sz-card-bg);
+  padding: 20px;
+  overflow: auto;
+}
+
+
+/* ── Painel PA (Gestão à Vista) ── */
+.painel-pa-quadro:fullscreen {
+  background: var(--sz-body-bg, #f5f6f8);
+  padding: 24px;
+  overflow: auto;
+}
+
+.painel-pa-resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.painel-pa-resumo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--sz-card-bg, #fff);
+  border-radius: 8px;
+  border-left: 4px solid #556ee6;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+}
+.painel-pa-resumo-item > i { font-size: 28px; }
+.painel-pa-resumo-item.alerta { background: #fdecea; border-left-color: #e74c3c; }
+.painel-pa-resumo-valor { font-size: 24px; font-weight: 700; line-height: 1.1; }
+.painel-pa-resumo-label { font-size: 12px; color: #74788d; }
+
+.painel-pa-tabela { max-height: none; overflow-y: visible; }
+.painel-pa-tabela table { border-collapse: separate; border-spacing: 0; }
+.painel-pa-tabela th { white-space: nowrap; background: var(--sz-card-bg, #fff); }
+.painel-pa-tabela th.painel-pa-grupo {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.painel-pa-tabela th.painel-pa-grupo.unica { vertical-align: middle; border-bottom: 1px solid #eff2f7; padding-bottom: .5rem; }
+.painel-pa-tabela th.painel-pa-sub { font-size: 12px; font-weight: 500; text-transform: none; color: #74788d; padding-top: 2px; }
+.painel-pa-prazos { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; }
+.painel-pa-tabela th.painel-pa-col-paciente { vertical-align: bottom; padding-left: 16px; }
+.painel-pa-tabela td { padding: 10px 8px; border-bottom: 1px solid #eff2f7; }
+.painel-pa-tabela tbody tr:hover td { background: #f8f9fb; }
+.painel-pa-tabela td.painel-pa-col-paciente { padding-left: 12px; min-width: 230px; }
+.painel-pa-nome { font-size: 15px; font-weight: 600; }
+.painel-pa-info { font-size: 12px; color: #74788d; display: flex; align-items: center; gap: 4px; }
+
+.painel-pa-etapa {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.painel-pa-etapa i { font-size: 15px; }
+.painel-pa-etapa.andamento { background: #e3edfc; color: #1d5bbf; }
+.painel-pa-etapa.atrasado { background: #fdecea; color: #c0392b; }
+.painel-pa-etapa.concluido { background: #e6f4ea; color: #1e7e45; font-weight: 500; }
+.painel-pa-vazio { color: #ced4da; }
+.painel-pa-paginacao { display: flex; align-items: center; gap: 6px; margin-right: 8px; }
+.painel-pa-paginacao .btn-link { font-size: 20px; line-height: 1; color: #74788d; }
+.painel-pa-pagina-ponto {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ced4da;
+}
+.painel-pa-pagina-ponto.ativo { background: #556ee6; }
+.painel-pa-pagina-texto { font-size: 12px; color: #74788d; margin-left: 4px; white-space: nowrap; }
+.painel-pa-tabela td.painel-pa-entrada { font-size: 13px; color: #495057; white-space: nowrap; }
+
+.painel-pa-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+}
+
+/* .table-responsive herda max-height:70vh + overflow-y:auto (regra global,
+   pensada pra cabeçalho fixo de outros relatórios) — aqui não pode ter
+   rolagem nenhuma, então cancela isso e tira a quebra de linha do texto
+   das células, que é o que deixa as linhas altas o bastante pra estourar. */
+.painel-solicitacao-tabela .table-responsive {
+  max-height: none;
+  overflow-y: visible;
+}
+.painel-solicitacao-tabela .data-table-sm th,
+.painel-solicitacao-tabela .data-table-sm td {
+  white-space: nowrap;
+  padding: .3rem .5rem;
+}
+/* Fonte menor só no Painel Solicitação (a regra global .table td usa 13.5px). */
+.painel-solicitacao-tabela .data-table-sm td { font-size: 12px; }
+.painel-solicitacao-tabela .data-table-sm th { font-size: 10.5px; }
+.painel-solicitacao-tabela .data-table-sm .badge { font-size: 10px; }
+
+/* Bloco Cirúrgico - tabelas mensais */
+.bloco-cirurgico-pivot { font-size: 12px; }
+.bloco-cirurgico-pivot th, .bloco-cirurgico-pivot td { white-space: nowrap; }
+.bloco-cirurgico-pivot tfoot td { background-color: #f8f9fa; border-top: 2px solid var(--sz-border); }
+.bloco-cirurgico-pivot tr.bc-subtotal td { background-color: #dceafb; }
+.bloco-cirurgico-pivot th.bc-faixa-titulo { background-color: #d9dce1; font-weight: 700; }
+
+/* Contas a Pagar em Aberto - parcelas ao expandir o fornecedor */
+.contas-pagar-parcelas { --bs-table-bg: #ffffff; }
+.contas-pagar-parcelas th { font-weight: 600; color: #74788d; border-bottom-width: 1px; }
+.contas-pagar-parcelas th, .contas-pagar-parcelas td { padding: .3rem .6rem; }
+
+/* Painel Solicitação dentro do layout do portal (acesso direto com menu): o .sz-content já
+   dá o espaçamento e o fundo; o padding/altura próprios ficam só para o modo sem layout */
+.sz-content .painel-solicitacao-page { padding: 0; min-height: 0; background: transparent; }
+
+/* ── Dashboard PA ── */
+.dash-pa-kpi-icone {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background: #556ee6;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+.dash-pa-kpi-titulo { font-size: 13px; font-weight: 500; }
+.dash-pa-kpi-valor { font-size: 28px; font-weight: 700; line-height: 1.1; }
+.dash-pa-kpi-extra { font-size: 12px; margin-top: 2px; }
+.dash-pa-bloco-titulo { font-size: 14px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; }
+.dash-pa-bloco-titulo > i { font-size: 18px; color: #556ee6; }
+.dash-pa-legenda-item { font-size: 13px; padding: 4px 0; }
+.dash-pa-legenda-cor { display: inline-block; width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+.dash-pa-tabela th { font-size: 12px; font-weight: 600; color: #74788d; }
+.dash-pa-tabela td { font-size: 13px; }
+.dash-pa-mini {
+  border: 1px solid #eff2f7;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  height: 100%;
+  background: var(--sz-card-bg, #fff);
+}
+.dash-pa-mini > i { font-size: 24px; }
+.dash-pa-mini-valor { font-size: 24px; font-weight: 700; line-height: 1.2; }
+.dash-pa-mini-label { font-size: 12px; color: #74788d; }
+
+/* ── Centro Cirúrgico: filtros, cards e tabela compactos ── */
+.centro-cirurgico-filtros .form-label { font-size: 12px; font-weight: 500; margin-bottom: 2px; }
+.centro-cirurgico-filtros .cc-select__control { min-height: 31px; font-size: 13px; }
+.centro-cirurgico-filtros .cc-select__value-container { padding: 0 6px; }
+.centro-cirurgico-filtros .cc-select__indicator { padding: 4px; }
+.centro-cirurgico-filtros .cc-select__multi-value__label { font-size: 11px; }
+.centro-cirurgico-filtros .cc-select__menu { font-size: 13px; z-index: 20; }
+.centro-cirurgico-cards .card-body { padding: .6rem .85rem; }
+.centro-cirurgico-cards .stat-card-value { font-size: 16px; }
+.centro-cirurgico-tabela .data-table-sm th,
+.centro-cirurgico-tabela .data-table-sm td { white-space: nowrap; padding: .3rem .5rem; }
+.centro-cirurgico-tabela .data-table-sm td { font-size: 12px; }
+.centro-cirurgico-tabela .data-table-sm th { font-size: 10.5px; }
+.centro-cirurgico-tabela .data-table-sm .badge { font-size: 10px; }
+
+/* ── Agenda Cirúrgica (calendário do AGE_CIR) ── */
+.agenda-cir-calendario { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.agenda-cir-semana { text-align: center; font-size: 11px; font-weight: 700; color: #74788d; text-transform: uppercase; padding: 4px 0; }
+.agenda-cir-dia {
+  min-height: 92px; padding: 5px 6px; border: 1px solid #eff2f7; border-radius: 6px;
+  background: #fff; display: flex; flex-direction: column; gap: 3px;
+}
+.agenda-cir-dia.vazio { border: 0; background: transparent; }
+.agenda-cir-dia.fim-semana { background: #fafbfc; }
+.agenda-cir-dia.com-eventos { cursor: pointer; transition: box-shadow .15s, border-color .15s; }
+.agenda-cir-dia.com-eventos:hover { border-color: #556ee6; box-shadow: 0 2px 6px rgba(85, 110, 230, .15); }
+.agenda-cir-dia.hoje { border: 2px solid #556ee6; background: rgba(85, 110, 230, .06); }
+.agenda-cir-numero { font-size: 13px; font-weight: 600; color: #495057; }
+.agenda-cir-dia.hoje .agenda-cir-numero { color: #556ee6; font-weight: 800; }
+.agenda-cir-total { font-size: 11px; font-weight: 600; color: #74788d; }
+.agenda-cir-pill { border-radius: 4px; padding: 1px 5px; font-size: 11px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.agenda-cir-pill.realizada, .agenda-cir-cor.realizada { background: #34c38f; }
+.agenda-cir-pill.agendada, .agenda-cir-cor.agendada { background: #556ee6; }
+.agenda-cir-pill.pendente, .agenda-cir-cor.pendente { background: #f1b44c; }
+.agenda-cir-legenda { font-size: 12px; align-items: center; }
+.agenda-cir-cor { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: -1px; margin-right: 3px; }
+.agenda-cir-tabela td { font-size: 12px; white-space: nowrap; }
+.agenda-cir-tabela th { font-size: 10.5px; }
+
+/* ── Jornada do Paciente Cirúrgico (mesmo visual da jornada oncológica da Oncoclin) ── */
+.jornada-stepper { display: flex; flex-wrap: wrap; gap: 10px 6px; padding: 2px 0; }
+.jornada-step { flex: 1 1 72px; min-width: 72px; max-width: 110px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.jornada-step-icon {
+  position: relative; width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; margin-bottom: 4px; border: 2px solid transparent;
+}
+.jornada-step-numero {
+  position: absolute; top: -5px; right: -5px; width: 15px; height: 15px; border-radius: 50%;
+  background: var(--sz-card-bg); border: 1px solid var(--sz-border);
+  font-size: 9px; font-weight: 700; color: #74788d; display: flex; align-items: center; justify-content: center;
+}
+.jornada-step-label { font-size: 10px; font-weight: 600; color: #343a40; text-transform: uppercase; letter-spacing: .02em; }
+.jornada-step-status { font-size: 9.5px; font-weight: 600; margin-top: 1px; }
+.jornada-step-detail { font-size: 9px; color: #74788d; line-height: 1.2; }
+
+.jornada-step-color-success  { background: #e8f7ee; color: #34c38f; border-color: #34c38f; }
+.jornada-step-color-info     { background: #e5f4fb; color: #50a5f1; border-color: #50a5f1; }
+.jornada-step-color-warning  { background: #fef4e5; color: #f1b44c; border-color: #f1b44c; }
+.jornada-step-color-danger   { background: #fdeaea; color: #f46a6a; border-color: #f46a6a; }
+.jornada-step-color-purple   { background: #f1e9fb; color: #8b5cf6; border-color: #8b5cf6; }
+.jornada-step-color-sem-dado { background: #f1f1f4; color: #c7c9d1; border-color: #dcdde3; }
+.jornada-step-color-nao-aplica { background: #fff; color: #c7c9d1; border-color: #dcdde3; border-style: dashed; }
+
+.jornada-step-text-success  { color: #34c38f; }
+.jornada-step-text-info     { color: #50a5f1; }
+.jornada-step-text-warning  { color: #f1b44c; }
+.jornada-step-text-danger   { color: #f46a6a; }
+.jornada-step-text-purple   { color: #8b5cf6; }
+.jornada-step-text-sem-dado, .jornada-step-text-nao-aplica { color: #b5b8c2; }
+
+.jornada-status-geral-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+
+.jornada-timeline { position: relative; padding-left: 16px; padding-right: 4px; }
+.jornada-timeline-item { position: relative; padding-bottom: 12px; padding-left: 6px; border-left: 2px solid var(--sz-border); }
+.jornada-timeline-item:last-child { border-left-color: transparent; padding-bottom: 0; }
+.jornada-timeline-dot {
+  position: absolute; left: -6px; top: 2px; width: 10px; height: 10px; border-radius: 50%;
+  border: 2px solid #fff; box-shadow: 0 0 0 1px currentColor;
+}
+.jornada-indicador { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px dashed #eff2f7; }
+.jornada-indicador:last-child { border-bottom: 0; }

@@ -1,0 +1,13 @@
+{
+  "name": "drops_sca_dash_api",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "teste": "node src/testeConexao.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "mssql": "^11.0.1"
+  }
+}
